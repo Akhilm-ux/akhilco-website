@@ -4,20 +4,21 @@
   const active = (href) => path === href.replace(/\/+$/, "") || (href !== "/" && path.startsWith(href));
   const navItems = [["Home","/"],["Services","/services/"],["Our Work","/work/"],["Packages","/packages/"],["About","/about/"],["Contact","/contact/"]];
   const header = `
-    <div class="announcement">Independent creative company · Taking on select projects</div>
+    <div class="announcement">Independent creative company · Taking on select projects worldwide</div>
     <header class="header"><div class="wrap nav">
       <a class="brand" href="/">AKHIL <span>&</span> CO.</a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">${navItems.map(([n,h])=>`<a class="${active(h)?"active":""}" href="${h}">${n}</a>`).join("")}</nav>
-      <a class="navcta" href="/contact/">Start a project ↗</a>
+      <a class="navcta" href="/contact/">Start a project <span>↗</span></a>
     </div></header>`;
   const footer = `
     <footer class="footer"><div class="wrap">
       <div class="footer-top">
-        <div><h2>AKHIL <em>&</em> CO.</h2><p>Independent creative company crafting thoughtful websites and digital experiences.</p><p>Ideas into experiences.</p></div>
-        <div class="footer-col"><span class="footer-label">Explore</span><a href="/services/">Services</a><a href="/packages/">Packages</a><a href="/work/">Selected work</a><a href="/about/">About</a><a href="/contact/">Start a project</a></div>
-        <div class="footer-col"><span class="footer-label">Get in touch</span><a href="mailto:${cfg.email || "hello@akhilco.in"}">${cfg.email || "hello@akhilco.in"}</a>${cfg.whatsapp?`<a target="_blank" rel="noopener" href="https://wa.me/${cfg.whatsapp}">WhatsApp ↗</a>`:""}${cfg.instagram?`<a target="_blank" rel="noopener" href="${cfg.instagram}">Instagram ↗</a>`:""}<a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms</a></div>
-      </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Akhil & Co. All rights reserved.</span><span>Designed with intention. Built with purpose.</span></div>
+        <div><h2>AKHIL <em>&</em> CO.</h2><p>Independent creative practice for distinctive websites and digital experiences.</p><p>India · Working worldwide</p><p><a href="mailto:${cfg.email || "hello@akhilco.in"}">${cfg.email || "hello@akhilco.in"}</a></p></div>
+        <div class="footer-col"><span class="footer-label">Pages</span><a href="/">Home</a><a href="/work/">Selected work</a><a href="/services/">Services</a><a href="/packages/">Packages</a><a href="/about/">About</a></div>
+        <div class="footer-col"><span class="footer-label">Start</span><a href="/contact/">Start a project ↗</a><a href="/contact/">Request a proposal</a><a href="/packages/">Website packages</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms</a></div>
+        <div class="footer-col"><span class="footer-label">Specialties</span><a href="/services/">Website design</a><a href="/services/">Website development</a><a href="/services/">Landing pages</a><a href="/services/">Website redesign</a><a href="mailto:${cfg.email || "hello@akhilco.in"}">Write to us ↗</a></div>
+      </div><div class="footer-bottom"><span>● BOOKING NEW PROJECTS &nbsp;&nbsp; © ${new Date().getFullYear()} AKHIL & CO.</span><span>Independent by design. Built with purpose.</span></div>
     </div></footer>`;
   document.getElementById("site-header")?.insertAdjacentHTML("afterbegin",header);
   document.getElementById("site-footer")?.insertAdjacentHTML("afterbegin",footer);
@@ -51,36 +52,23 @@
       finally{button.disabled=false;button.textContent="Send project enquiry ↗";}
     });
   }
+
+  // Orange cursor follower on mouse/trackpad devices only.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const core = document.createElement("span"); core.className = "cursor-core";
+    const ring = document.createElement("span"); ring.className = "cursor-ring";
+    const halo = document.createElement("span"); halo.className = "cursor-halo";
+    document.body.append(core, ring, halo);
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, hx = x, hy = y;
+    let visible = false;
+    const move = e => { x=e.clientX; y=e.clientY; visible=true; core.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`; };
+    document.addEventListener("mousemove", move, {passive:true});
+    document.addEventListener("mouseleave",()=>{core.style.opacity="0";ring.style.opacity="0";halo.style.opacity="0";});
+    document.addEventListener("mouseenter",()=>{core.style.opacity="1";ring.style.opacity="1";halo.style.opacity="1";});
+    const tick=()=>{rx+=(x-rx)*.17;ry+=(y-ry)*.17;hx+=(x-hx)*.075;hy+=(y-hy)*.075;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;halo.style.transform=`translate(${hx}px,${hy}px) translate(-50%,-50%)`;requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+    document.addEventListener("mouseover",e=>{if(e.target.closest("a,button,input,select,textarea,[role=button]"))ring.classList.add("is-hover");});
+    document.addEventListener("mouseout",e=>{if(e.target.closest("a,button,input,select,textarea,[role=button]"))ring.classList.remove("is-hover");});
+  }
 })();
 
-
-/* Custom orange cursor follower: desktop pointer devices only */
-(() => {
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!finePointer || reducedMotion) return;
-  document.documentElement.classList.add('has-custom-cursor');
-  const glow = document.createElement('div');
-  const ring = document.createElement('div');
-  const dot = document.createElement('div');
-  glow.className = 'ac-cursor-glow'; ring.className = 'ac-cursor-ring'; dot.className = 'ac-cursor-dot';
-  document.body.append(glow, ring, dot);
-  let x = 0, y = 0, ringX = 0, ringY = 0, glowX = 0, glowY = 0, visible = false;
-  const place = (el, px, py) => { el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`; };
-  window.addEventListener('pointermove', (event) => {
-    x = event.clientX; y = event.clientY;
-    if (!visible) { visible = true; glow.style.opacity = ring.style.opacity = dot.style.opacity = '1'; ringX = glowX = x; ringY = glowY = y; }
-    place(dot, x, y);
-  }, { passive: true });
-  window.addEventListener('pointerleave', () => { visible = false; glow.style.opacity = ring.style.opacity = dot.style.opacity = '0'; });
-  const animate = () => {
-    ringX += (x - ringX) * .16; ringY += (y - ringY) * .16;
-    glowX += (x - glowX) * .075; glowY += (y - glowY) * .075;
-    place(ring, ringX, ringY); place(glow, glowX, glowY); requestAnimationFrame(animate);
-  };
-  requestAnimationFrame(animate);
-  document.addEventListener('pointerover', (event) => { if (event.target.closest('a, button, [role="button"], input, select, textarea, summary')) ring.classList.add('is-hovering'); });
-  document.addEventListener('pointerout', (event) => { if (event.target.closest('a, button, [role="button"], input, select, textarea, summary')) ring.classList.remove('is-hovering'); });
-  window.addEventListener('pointerdown', () => dot.classList.add('is-pressed'));
-  window.addEventListener('pointerup', () => dot.classList.remove('is-pressed'));
-})();

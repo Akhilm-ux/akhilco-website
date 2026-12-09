@@ -1,43 +1,42 @@
-# Akhil & Co. — Website
+# Akhil & Co. — Dark Editorial Website
 
-A responsive, multi-page editorial website for `akhilco.in`, built as a static site for Cloudflare Pages.
+A responsive multi-page creative-agency site for `akhilco.in`, styled with a charcoal / orange editorial direction inspired by the visual references supplied by the owner. It is an original Akhil & Co. design, not a copy of GRT Studios.
 
 ## Pages
-- `/` — Home
-- `/services/` — Services
-- `/packages/` — Packages and pricing
-- `/work/` — Portfolio
-- `/about/` — About
-- `/contact/` — Project enquiry form
-- `/privacy-policy/` — Privacy
-- `/terms/` — Terms
+- `/` Home
+- `/services/` Services
+- `/packages/` Packages and pricing
+- `/work/` Selected work
+- `/about/` About
+- `/contact/` Project enquiry
+- `/privacy-policy/` Privacy
+- `/terms/` Terms
 
-## Deploy to Cloudflare Pages
+## Design details
+- Near-black background, warm white type and orange accent `#ff6a2e`
+- Large display typography with italic editorial serif accents
+- Orange atmospheric glow panels and restrained hover motion
+- Multi-column footer and responsive mobile navigation
+- Desktop custom orange cursor with trailing ring and ambient glow; normal pointer on touch devices and reduced-motion settings
+
+## Deploy / update through GitHub + Cloudflare Pages
 1. Extract this ZIP.
-2. Upload the project folder to a GitHub repository, or use Cloudflare Pages direct upload.
-3. For Git-connected deployment, set the build command to **none** and the output directory to `/` (the repository root).
-4. Add your custom domain `akhilco.in` in Cloudflare Pages and follow its DNS instructions.
-5. Add the environment variables below if you want enquiry emails delivered.
+2. In `Akhilm-ux/akhilco-website`, choose **Add file → Upload files**.
+3. Upload the extracted contents, preserving folders, and replace the matching existing files.
+4. Commit the changes on `main`. Cloudflare Pages should deploy from the connected repository.
 
-## Enquiry email setup (Cloudflare Pages Functions + Resend)
-The contact form posts to `/api/enquiry`. The included Pages Function validates the submission and sends an email through Resend.
+Cloudflare Pages settings for this static site: framework preset `None`, build command blank, output directory `.` (repository root), root directory blank.
 
-Set these Cloudflare Pages environment variables:
-- `RESEND_API_KEY` — your Resend API key
-- `CONTACT_EMAIL` — the inbox that should receive enquiries
-- `FROM_EMAIL` — a verified sender address on your domain, e.g. `Akhil & Co. <hello@akhilco.in>`
-
-You must verify the sending domain with Resend and configure its DNS records before email delivery will work. Never put the API key in frontend JavaScript.
-
-If these variables are not configured, the form shows a helpful setup error instead of pretending the enquiry was sent.
-
-## Before launch
-- Replace the sample portfolio concept cards with your real work or clearly labelled concept projects.
-- Confirm package prices, scope, delivery estimates, taxes, payment terms and exclusions.
-- Add your real WhatsApp number, business email and social links in `assets/site.js`.
-- Review Privacy Policy and Terms with accurate business details and actual data practices.
-- Test the form after configuring Resend.
-- Add your own favicon and social preview image if desired.
+## Before advertising the site
+- Replace the illustrative portfolio concept projects with real work, or keep them clearly labelled as concepts.
+- Confirm pricing, package scope, delivery time and terms.
+- Confirm that `hello@akhilco.in` is an active inbox or change it in `assets/site.js`.
+- Add your WhatsApp number and Instagram URL to `assets/site.js`.
+- The contact form endpoint is `functions/api/enquiry.js`. It requires Cloudflare Pages environment variables `RESEND_API_KEY`, `CONTACT_EMAIL`, and `FROM_EMAIL` for sending email via Resend. Verify your sending domain with Resend first. Do not expose API keys in frontend code.
+- Review the privacy policy and terms to match your actual business and data practices.
 
 ## Editing
-Most common business details and package data are in `assets/site.js`. Shared styles are in `assets/styles.css`.
+- `assets/styles.css`: layout, colours, typography, cursor and responsive rules.
+- `assets/app.js`: shared navigation, footer, package cards, enquiry form and cursor behaviour.
+- `assets/site.js`: email, social links and package data.
+- Page-specific HTML files: page content.
