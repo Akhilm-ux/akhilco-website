@@ -6,7 +6,7 @@
   const header = `
     <div class="announcement">Independent creative company · Taking on select projects worldwide</div>
     <header class="header"><div class="wrap nav">
-      <a class="brand" href="/">AKHIL <span>&</span> CO.</a>
+      <a class="brand" href="/" aria-label="Akhil & Co. home"><img src="/assets/akhilco-mark.png" alt="" class="brand-mark"><span class="brand-name">Akhil <b>&</b> Co.</span></a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">${navItems.map(([n,h])=>`<a class="${active(h)?"active":""}" href="${h}">${n}</a>`).join("")}</nav>
       <a class="navcta" href="/contact/">Start a project <span>↗</span></a>
@@ -14,7 +14,7 @@
   const footer = `
     <footer class="footer"><div class="wrap">
       <div class="footer-top">
-        <div><h2>AKHIL <em>&</em> CO.</h2><p>Independent creative practice for distinctive websites and digital experiences.</p><p>India · Working worldwide</p><p><a href="mailto:${cfg.email || "hello@akhilco.in"}">${cfg.email || "hello@akhilco.in"}</a></p></div>
+        <div class="footer-brand"><a class="footer-lockup" href="/" aria-label="Akhil & Co. home"><img src="/assets/akhilco-mark.png" alt="" class="footer-mark"><span>Akhil <b>&</b> Co.</span></a><p>Independent creative practice for distinctive websites and digital experiences.</p><p>India · Working worldwide</p><p><a href="mailto:${cfg.email || "hello@akhilco.in"}">${cfg.email || "hello@akhilco.in"}</a></p></div>
         <div class="footer-col"><span class="footer-label">Pages</span><a href="/">Home</a><a href="/work/">Selected work</a><a href="/services/">Services</a><a href="/packages/">Packages</a><a href="/about/">About</a></div>
         <div class="footer-col"><span class="footer-label">Start</span><a href="/contact/">Start a project ↗</a><a href="/contact/">Request a proposal</a><a href="/packages/">Website packages</a><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms</a></div>
         <div class="footer-col"><span class="footer-label">Specialties</span><a href="/services/">Website design</a><a href="/services/">Website development</a><a href="/services/">Landing pages</a><a href="/services/">Website redesign</a><a href="mailto:${cfg.email || "hello@akhilco.in"}">Write to us ↗</a></div>

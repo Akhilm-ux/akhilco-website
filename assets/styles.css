@@ -16,3 +16,14 @@
 .cursor-core{z-index:10003}
 .cursor-ring{z-index:10002}
 .cursor-halo{z-index:10001}
+
+/* Akhil & Co. custom identity lockups: symbol and typeset wordmark are separate. */
+.brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:0;font:inherit}
+.brand-mark{display:block;width:36px;height:30px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(139,75,255,.16))}
+.brand-name{font:600 19px var(--display);letter-spacing:-.065em;color:var(--ink);white-space:nowrap}
+.brand-name b,.footer-lockup b{font-weight:600;color:#a56aff}
+.footer-lockup{display:inline-flex;align-items:center;gap:15px;margin:0 0 20px}
+.footer-mark{display:block;width:66px;height:50px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(139,75,255,.18))}
+.footer-lockup>span{font:600 clamp(30px,3vw,42px)/1 var(--display);letter-spacing:-.075em;color:var(--ink)}
+.footer-brand>p{max-width:360px}
+@media(max-width:680px){.brand-mark{width:31px;height:27px}.brand-name{font-size:18px}.footer-mark{width:58px;height:44px}.footer-lockup>span{font-size:34px}}
