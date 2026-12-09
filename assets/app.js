@@ -52,3 +52,35 @@
     });
   }
 })();
+
+
+/* Custom orange cursor follower: desktop pointer devices only */
+(() => {
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reducedMotion) return;
+  document.documentElement.classList.add('has-custom-cursor');
+  const glow = document.createElement('div');
+  const ring = document.createElement('div');
+  const dot = document.createElement('div');
+  glow.className = 'ac-cursor-glow'; ring.className = 'ac-cursor-ring'; dot.className = 'ac-cursor-dot';
+  document.body.append(glow, ring, dot);
+  let x = 0, y = 0, ringX = 0, ringY = 0, glowX = 0, glowY = 0, visible = false;
+  const place = (el, px, py) => { el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`; };
+  window.addEventListener('pointermove', (event) => {
+    x = event.clientX; y = event.clientY;
+    if (!visible) { visible = true; glow.style.opacity = ring.style.opacity = dot.style.opacity = '1'; ringX = glowX = x; ringY = glowY = y; }
+    place(dot, x, y);
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => { visible = false; glow.style.opacity = ring.style.opacity = dot.style.opacity = '0'; });
+  const animate = () => {
+    ringX += (x - ringX) * .16; ringY += (y - ringY) * .16;
+    glowX += (x - glowX) * .075; glowY += (y - glowY) * .075;
+    place(ring, ringX, ringY); place(glow, glowX, glowY); requestAnimationFrame(animate);
+  };
+  requestAnimationFrame(animate);
+  document.addEventListener('pointerover', (event) => { if (event.target.closest('a, button, [role="button"], input, select, textarea, summary')) ring.classList.add('is-hovering'); });
+  document.addEventListener('pointerout', (event) => { if (event.target.closest('a, button, [role="button"], input, select, textarea, summary')) ring.classList.remove('is-hovering'); });
+  window.addEventListener('pointerdown', () => dot.classList.add('is-pressed'));
+  window.addEventListener('pointerup', () => dot.classList.remove('is-pressed'));
+})();
