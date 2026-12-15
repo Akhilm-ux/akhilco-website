@@ -17,7 +17,7 @@ A responsive multi-page creative-agency site for `akhilco.in`, styled with a cha
 - Large display typography with italic editorial serif accents
 - Orange atmospheric glow panels and restrained hover motion
 - Multi-column footer and responsive mobile navigation
-- Desktop custom orange cursor with trailing ring and ambient glow; normal pointer on touch devices and reduced-motion settings
+- Standard system cursor for clear, familiar navigation
 
 ## Deploy / update through GitHub + Cloudflare Pages
 1. Extract this ZIP.
@@ -36,7 +36,7 @@ Cloudflare Pages settings for this static site: framework preset `None`, build c
 - Review the privacy policy and terms to match your actual business and data practices.
 
 ## Editing
-- `assets/styles.css`: layout, colours, typography, cursor and responsive rules.
-- `assets/app.js`: shared navigation, footer, package cards, enquiry form and cursor behaviour.
+- `assets/styles.css`: layout, colours, typography, responsive rules.
+- `assets/app.js`: shared navigation, footer, package cards, enquiry form and navigation behaviour.
 - `assets/site.js`: email, social links and package data.
 - Page-specific HTML files: page content.

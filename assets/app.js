@@ -22,6 +22,15 @@
     </div></footer>`;
   document.getElementById("site-header")?.insertAdjacentHTML("afterbegin",header);
   document.getElementById("site-footer")?.insertAdjacentHTML("afterbegin",footer);
+  // Brief, subtle tactile feedback on primary CTA clicks (no cursor effects).
+  document.addEventListener("click", (event) => {
+    const cta = event.target.closest(".btn, .navcta");
+    if (!cta || cta.hasAttribute("disabled")) return;
+    cta.classList.remove("is-clicked");
+    void cta.offsetWidth; // restart the short animation on repeated clicks
+    cta.classList.add("is-clicked");
+    cta.addEventListener("animationend", () => cta.classList.remove("is-clicked"), { once: true });
+  });
   const toggle = document.querySelector(".menu-toggle");
   toggle?.addEventListener("click",()=>{const nav=document.querySelector(".navlinks");const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰";});
   document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
@@ -53,22 +62,5 @@
     });
   }
 
-  // Orange cursor follower on mouse/trackpad devices only.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const core = document.createElement("span"); core.className = "cursor-core";
-    const ring = document.createElement("span"); ring.className = "cursor-ring";
-    const halo = document.createElement("span"); halo.className = "cursor-halo";
-    document.body.append(core, ring, halo);
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, hx = x, hy = y;
-    let visible = false;
-    const move = e => { x=e.clientX; y=e.clientY; visible=true; core.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`; };
-    document.addEventListener("mousemove", move, {passive:true});
-    document.addEventListener("mouseleave",()=>{core.style.opacity="0";ring.style.opacity="0";halo.style.opacity="0";});
-    document.addEventListener("mouseenter",()=>{core.style.opacity="1";ring.style.opacity="1";halo.style.opacity="1";});
-    const tick=()=>{rx+=(x-rx)*.17;ry+=(y-ry)*.17;hx+=(x-hx)*.075;hy+=(y-hy)*.075;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;halo.style.transform=`translate(${hx}px,${hy}px) translate(-50%,-50%)`;requestAnimationFrame(tick);};
-    requestAnimationFrame(tick);
-    document.addEventListener("mouseover",e=>{if(e.target.closest("a,button,input,select,textarea,[role=button]"))ring.classList.add("is-hover");});
-    document.addEventListener("mouseout",e=>{if(e.target.closest("a,button,input,select,textarea,[role=button]"))ring.classList.remove("is-hover");});
-  }
 })();
 
