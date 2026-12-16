@@ -45,7 +45,30 @@
   const form=document.querySelector("#enquiry-form");
   if(form){
     const params=new URLSearchParams(location.search);
-    if(params.get("package")){const el=form.querySelector("#package");if(el)el.value=params.get("package");}
+    const packageSelect=form.querySelector("#package");
+    const preview=form.querySelector("#package-preview");
+    const renderPackagePreview=()=>{
+      if(!packageSelect || !preview) return;
+      const selected=packageSelect.value;
+      const pkg=(cfg.packages||[]).find(item=>item.name===selected);
+      if(!pkg){preview.classList.add("hidden");return;}
+      preview.classList.remove("hidden");
+      preview.querySelector("#package-preview-price").textContent=pkg.price;
+      preview.querySelector("#package-preview-name").textContent=pkg.name;
+      preview.querySelector("#package-preview-audience").textContent=pkg.audience;
+      preview.querySelector("#package-preview-meta").textContent=`Estimated delivery · ${pkg.timeline}`;
+      const featureList=preview.querySelector("#package-preview-features");
+      featureList.replaceChildren();
+      (pkg.features||[]).slice(0,3).forEach(feature=>{
+        const li=document.createElement("li");li.textContent=feature;featureList.appendChild(li);
+      });
+      preview.querySelector("#package-preview-note").textContent=pkg.name==="Custom Website"
+        ? "We'll discuss your requirements and send a tailored quotation before work begins."
+        : "A quick overview only. Final scope, deliverables and any additional costs will be confirmed in your proposal.";
+    };
+    packageSelect?.addEventListener("change",renderPackagePreview);
+    if(params.get("package") && packageSelect){packageSelect.value=params.get("package");}
+    renderPackagePreview();
     form.addEventListener("submit",async(e)=>{
       e.preventDefault();
       const status=form.querySelector(".form-status"),button=form.querySelector("button[type=submit]");

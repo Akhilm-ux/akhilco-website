@@ -72,3 +72,17 @@
  .project-visual{height:270px}
  .page-hero{padding-top:72px}
 }
+
+/* Compact package glimpse on the project enquiry form */
+.package-preview{background:linear-gradient(135deg,rgba(146,116,216,.12),rgba(255,255,255,.018));border:1px solid rgba(196,175,244,.34);border-left:3px solid var(--accent);padding:20px 22px;margin-top:2px;animation:packageReveal .28s ease both}
+.package-preview-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.package-preview-price{font:600 24px var(--display);letter-spacing:-.055em;color:var(--accent2)}
+.package-preview h3{font:500 23px var(--display);letter-spacing:-.045em;margin:7px 0 3px}
+.package-preview-audience,.package-preview-note{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.package-preview-meta{font:10px var(--mono);letter-spacing:.04em;color:#d7c9f3;margin-top:13px}
+.package-preview ul{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:13px 0 0;margin:0}
+.package-preview li{font-size:10px;color:#d8d2cb}
+.package-preview li:before{content:"✓";color:var(--accent2);margin-right:7px}
+.package-preview-note{border-top:1px solid var(--line);padding-top:11px;margin-top:13px}
+@keyframes packageReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){.package-preview{padding:17px}.package-preview-top{align-items:flex-start}.package-preview-price{font-size:21px}.package-preview ul{display:grid;gap:7px}}
