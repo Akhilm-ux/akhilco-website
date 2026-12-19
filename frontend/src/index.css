@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 224 78% 52%;
+        --radius: 0.5rem;
+    }
+}
+
+html {
+    background-color: #0a0b0e;
+}
+
+body {
+    margin: 0;
+    background-color: #0a0b0e;
+    color: #faf9f6;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background-color: #1e58e8;
+    color: #faf9f6;
+}
+
+/* Subtle film grain over the whole canvas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+@layer utilities {
+    .text-outline {
+        -webkit-text-stroke: 1px rgba(250, 249, 246, 0.22);
+        color: transparent;
+    }
+
+    .text-outline-ink {
+        -webkit-text-stroke: 1px rgba(10, 11, 14, 0.25);
+        color: transparent;
+    }
+}
+
+/* Keep lenis from fighting native anchors */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+/* Shared content grid: full-width backgrounds, 1320px content, fluid gutter
+   (18px mobile, ~28px tablet, 48-56px desktop) */
+.shell {
+    --gutter: clamp(1.125rem, 3.6vw, 3.5rem);
+    width: 100%;
+    max-width: calc(1320px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Consistent vertical rhythm */
+.section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.page-head {
+    padding-top: clamp(6.5rem, 10vw, 9rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Type scale */
+@layer components {
+    .h-hero,
+    .h-page,
+    .h-section,
+    .h-project,
+    .h-service {
+        @apply font-display font-extrabold uppercase tracking-tight;
+        overflow-wrap: break-word;
+    }
+    .h-hero {
+        font-size: 7.4vw;
+        line-height: 1;
+    }
+    @media (min-width: 640px) {
+        .h-hero {
+            font-size: clamp(2.25rem, 4.1vw, 3.75rem);
+        }
+    }
+    .h-page {
+        font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+        line-height: 1.04;
+    }
+    .h-section {
+        font-size: clamp(1.5rem, 3.1vw, 2.75rem);
+        line-height: 1.08;
+    }
+    .h-project {
+        font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+        line-height: 1.12;
+    }
+    .h-service {
+        @apply font-bold;
+        font-size: clamp(1rem, 1.5vw, 1.3125rem);
+        line-height: 1.2;
+    }
+    .label {
+        @apply font-mono uppercase;
+        font-size: 10.5px;
+        letter-spacing: 0.24em;
+    }
+}
