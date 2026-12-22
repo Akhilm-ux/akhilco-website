@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import axios from "axios";
+import { supabase } from "../lib/supabaseClient";
 import { toast } from "sonner";
 import { ArrowUpRight, CheckCircle2, ChevronDown, Instagram, Loader2, Mail, Send } from "lucide-react";
 import { Reveal, Tag } from "../components/anim";
