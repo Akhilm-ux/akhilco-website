@@ -71,20 +71,30 @@ export default function Contact() {
         },
     });
 
-    const onSubmit = async (values: FormValues) => {
-        try {
-            await axios.post(`${process.env.REACT_APP_BACKEND_URL}/api/enquiries`, values);
-            setSubmitted(values.fullName);
-            reset();
-            toast.success("Enquiry received — we'll be in touch soon.");
-        } catch (err: any) {
-            if (err?.response?.status === 429) {
-                toast.error("You're submitting too quickly — please wait a moment and try again.");
-            } else {
-                toast.error(`Something went wrong. Please try again, or email us at ${SITE.email}.`);
-            }
-        }
-    };
+const onSubmit = async (values: FormValues) => {
+    try {
+        const { error } = await supabase
+            .from("enquiries")
+            .insert([{
+                name: values.fullName,
+                email: values.email,
+                phone: values.phone,
+                business_name: values.businessName || null,
+                website_type: values.websiteType,
+                package: values.selectedPackage,
+                project_details: values.description
+            }]);
+
+        if (error) throw error;
+
+        setSubmitted(values.fullName);
+        reset();
+        toast.success("Enquiry received!");
+    } catch (error) {
+        console.error("Enquiry error:", error);
+        toast.error("Unable to submit enquiry. Please try again.");
+    }
+};
 
     const err = (msg?: string, testid?: string) =>
         msg ? (
