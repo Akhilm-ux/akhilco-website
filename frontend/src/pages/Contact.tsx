@@ -92,7 +92,7 @@ const onSubmit = async (values: FormValues) => {
         toast.success("Enquiry received!");
     } catch (error) {
         console.error("Enquiry error:", error);
-        toast.error("Unable to submit enquiry. Please try again.");
+        toast.error(   error?.message || "Unknown Supabase error" );
     }
 };
 
