@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   const name = clean(data.name, 100);
   const email = clean(data.email, 160);
   const message = clean(data.message, 3000);
-  if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || message.length < 20) {
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 20) {
     return reply(400, { error: "Please check your name, email and project description." });
   }
   if (clean(data.consent, 10) !== "yes") {
@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env }) {
     data.country ? `Country: ${clean(data.country, 80)}` : "",
     data.budget ? `Budget: ${clean(data.budget, 80)}` : "",
     data.launch ? `Desired launch: ${clean(data.launch, 80)}` : ""
-  ].filter(Boolean).join("\\n\\n");
+  ].filter(Boolean).join("\n\n");
 
   const row = {
     name,
@@ -41,7 +41,7 @@ export async function onRequestPost({ request, env }) {
     status: "New"
   };
 
-  const baseUrl = env.SUPABASE_URL.replace(/\\/+$/, "");
+  const baseUrl = env.SUPABASE_URL.replace(/\/+$/, "");
   const stored = await fetch(`${baseUrl}/rest/v1/enquiries`, {
     method: "POST",
     headers: {
@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }) {
           to: [env.CONTACT_EMAIL],
           reply_to: email,
           subject: `New Akhil & Co. project enquiry — ${name}`,
-          text: Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\\n\\n")
+          text: Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n\n")
         })
       });
       if (!mailed.ok) console.error("Enquiry saved, but Resend notification failed", mailed.status);
