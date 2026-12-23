@@ -53,8 +53,19 @@ export async function onRequestPost({ request, env }) {
   });
 
   if (!stored.ok) {
-    console.error("Supabase enquiry insert failed", stored.status, await stored.text());
-    return reply(502, { error: "We couldn't save your enquiry just now. Please try again or email hello@akhilco.in." });
+    const rawError = await stored.text();
+    let diagnostic = {};
+    try { diagnostic = JSON.parse(rawError); } catch { diagnostic = { message: rawError.slice(0, 240) }; }
+    console.error("Supabase enquiry insert failed", stored.status, diagnostic);
+    // Temporary diagnostic: expose only Supabase's HTTP status and error code/message, never credentials.
+    return reply(502, {
+      error: "We couldn't save your enquiry just now.",
+      diagnostic: {
+        supabaseStatus: stored.status,
+        code: clean(diagnostic.code, 40) || null,
+        message: clean(diagnostic.message, 240) || "No error message returned"
+      }
+    });
   }
 
   if (env.RESEND_API_KEY && env.CONTACT_EMAIL && env.FROM_EMAIL) {
