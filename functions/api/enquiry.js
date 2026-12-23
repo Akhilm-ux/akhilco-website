@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   const name = clean(data.name, 100);
   const email = clean(data.email, 160);
   const message = clean(data.message, 3000);
-  if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || message.length < 20) {
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 20) {
     return reply(400, { error: "Please check your name, email and project description." });
   }
   if (clean(data.consent, 10) !== "yes") {
@@ -24,10 +24,10 @@ export async function onRequestPost({ request, env }) {
 
   const details = [
     message,
-    data.country ? `Country: ${clean(data.country, 80)}` : "",
-    data.budget ? `Budget: ${clean(data.budget, 80)}` : "",
-    data.launch ? `Desired launch: ${clean(data.launch, 80)}` : ""
-  ].filter(Boolean).join("\\n\\n");
+    data.country ? \`Country: \${clean(data.country, 80)}\` : "",
+    data.budget ? \`Budget: \${clean(data.budget, 80)}\` : "",
+    data.launch ? \`Desired launch: \${clean(data.launch, 80)}\` : ""
+  ].filter(Boolean).join("\n\n");
 
   const row = {
     name,
@@ -41,12 +41,12 @@ export async function onRequestPost({ request, env }) {
     status: "New"
   };
 
-  const baseUrl = env.SUPABASE_URL.replace(/\\/+$/, "");
-  const stored = await fetch(`${baseUrl}/rest/v1/enquiries`, {
+  const baseUrl = env.SUPABASE_URL.replace(/\/+$/, "");
+  const stored = await fetch(\`\${baseUrl}/rest/v1/enquiries\`, {
     method: "POST",
     headers: {
       "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
-      "Authorization": `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      "Authorization": \`Bearer \${env.SUPABASE_SERVICE_ROLE_KEY}\`,
       "Content-Type": "application/json",
       "Prefer": "return=minimal"
     },
@@ -67,19 +67,25 @@ export async function onRequestPost({ request, env }) {
     try {
       const mailed = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { "Authorization": `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        headers: { "Authorization": \`Bearer \${env.RESEND_API_KEY}\`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: env.FROM_EMAIL,
           to: [env.CONTACT_EMAIL],
           reply_to: email,
-          subject: `New Akhil & Co. project enquiry — ${name}`,
-          text: Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\\n\\n")
+          subject: \`New Akhil & Co. project enquiry — \${name}\`,
+          text: Object.entries(fields).map(([k, v]) => \`\${k}: \${v}\`).join("\n\n")
         })
       });
-      if (!mailed.ok) console.error("Enquiry saved, but Resend notification failed", mailed.status);
+      if (!mailed.ok) {
+        console.error("Enquiry saved, but Resend notification failed", mailed.status, await mailed.text());
+      } else {
+        console.log("Resend enquiry notification accepted", await mailed.text());
+      }
     } catch (error) {
-      console.error("Enquiry saved, but Resend notification failed", error);
+      console.error("Enquiry saved, but Resend notification request threw an error", error);
     }
+  } else {
+    console.error("Enquiry saved, but email notification is not configured: missing RESEND_API_KEY, CONTACT_EMAIL, or FROM_EMAIL.");
   }
 
   return reply(200, { ok: true });
