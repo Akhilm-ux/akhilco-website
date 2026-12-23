@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { supabase } from "../lib/supabaseClient";
 import { toast } from "sonner";
 import { ArrowUpRight, CheckCircle2, ChevronDown, Instagram, Loader2, Mail, Send } from "lucide-react";
 import { Reveal, Tag } from "../components/anim";
@@ -73,26 +72,29 @@ export default function Contact() {
 
 const onSubmit = async (values: FormValues) => {
     try {
-        const { error } = await supabase
-            .from("enquiries")
-            .insert([{
+        const response = await fetch("/api/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
                 name: values.fullName,
                 email: values.email,
                 phone: values.phone,
-                business_name: values.businessName || null,
-                website_type: values.websiteType,
+                business: values.businessName || "",
+                websiteType: values.websiteType,
                 package: values.selectedPackage,
-                project_details: values.description
-            }]);
-
-        if (error) throw error;
+                message: values.description,
+                consent: "yes"
+            })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Unable to submit your enquiry.");
 
         setSubmitted(values.fullName);
         reset();
         toast.success("Enquiry received!");
-    } catch (error) {
+    } catch (error: unknown) {
         console.error("Enquiry error:", error);
-        toast.error(   error?.message || "Unknown Supabase error" );
+        toast.error(error instanceof Error ? error.message : "Unable to submit your enquiry.");
     }
 };
 
