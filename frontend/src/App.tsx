@@ -13,6 +13,7 @@ import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import { Privacy, Terms } from "./pages/Legal";
+import Admin from "./pages/Admin";
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
     state = { error: null as Error | null };
@@ -83,6 +84,7 @@ export default function App() {
                             <Route path="/pricing" element={<Pricing />} />
                             <Route path="/about" element={<About />} />
                             <Route path="/contact" element={<Contact />} />
+                            <Route path="/admin" element={<Admin />} />
                             <Route path="/privacy" element={<Privacy />} />
                             <Route path="/terms" element={<Terms />} />
                             <Route path="*" element={<Navigate to="/" replace />} />
