@@ -67,33 +67,42 @@ function ScrollToTop() {
     return null;
 }
 
+function AppRoutes() {
+    const { pathname } = useLocation();
+    const isAdmin = pathname.startsWith("/admin");
+
+    return (
+        <div className="min-h-screen bg-ink font-sans">
+            {!isAdmin && <Navbar />}
+            <main>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/work" element={<Work />} />
+                    <Route path="/work/:slug" element={<ProjectDetail />} />
+                    <Route path="/services" element={<Services />} />
+                    <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/admin" element={<Admin />} />
+                    <Route path="/privacy" element={<Privacy />} />
+                    <Route path="/terms" element={<Terms />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+            </main>
+            {!isAdmin && <Footer />}
+            {!isAdmin && <WhatsAppFloat />}
+            <Toaster theme="dark" position="bottom-left" />
+        </div>
+    );
+}
+
 export default function App() {
     return (
         <ErrorBoundary>
             <BrowserRouter>
                 <LenisSetup />
                 <ScrollToTop />
-                <div className="min-h-screen bg-ink font-sans">
-                    <Navbar />
-                    <main>
-                        <Routes>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/work" element={<Work />} />
-                            <Route path="/work/:slug" element={<ProjectDetail />} />
-                            <Route path="/services" element={<Services />} />
-                            <Route path="/pricing" element={<Pricing />} />
-                            <Route path="/about" element={<About />} />
-                            <Route path="/contact" element={<Contact />} />
-                            <Route path="/admin" element={<Admin />} />
-                            <Route path="/privacy" element={<Privacy />} />
-                            <Route path="/terms" element={<Terms />} />
-                            <Route path="*" element={<Navigate to="/" replace />} />
-                        </Routes>
-                    </main>
-                    <Footer />
-                    <WhatsAppFloat />
-                    <Toaster theme="dark" position="bottom-left" />
-                </div>
+                <AppRoutes />
             </BrowserRouter>
         </ErrorBoundary>
     );
