@@ -16,8 +16,8 @@ export const SITE = {
     // WhatsApp number: country code + digits only
     whatsappNumber: "918055058662",
     phoneDisplay: "+91 80550 58662",
-    instagramUrl: "https://www.instagram.com/akhilm_143__?hvrq=MWQ3azdoczVzMHR0Yw==",
-    instagramHandle: "@akhilm_143__",
+    instagramUrl: "https://www.instagram.com/akhilco.in/",
+    instagramHandle: "@akhilco.in",
     whatsappMessage: "Hello Akhil & Co.! I'd like to discuss a website project.",
     location: "India — working with clients worldwide",
     description:
