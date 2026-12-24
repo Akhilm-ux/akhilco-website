@@ -243,11 +243,12 @@ const onSubmit = async (values: FormValues) => {
                                                         id="websiteType"
                                                         data-testid="form-select-type"
                                                         className={`${inputCls} appearance-none bg-ink2 pr-8`}
+                                                        style={{ colorScheme: "dark", backgroundColor: "#17191f", color: "#faf9f6" }}
                                                         {...register("websiteType")}
                                                     >
-                                                        <option value="">Select a type…</option>
+                                                        <option value="" style={{ backgroundColor: "#17191f", color: "#faf9f6" }}>Select a type…</option>
                                                         {WEBSITE_TYPES.map((t) => (
-                                                            <option key={t} value={t}>
+                                                            <option key={t} value={t} style={{ backgroundColor: "#17191f", color: "#faf9f6" }}>
                                                                 {t}
                                                             </option>
                                                         ))}
@@ -265,11 +266,12 @@ const onSubmit = async (values: FormValues) => {
                                                         id="selectedPackage"
                                                         data-testid="form-select-package"
                                                         className={`${inputCls} appearance-none bg-ink2 pr-8`}
+                                                        style={{ colorScheme: "dark", backgroundColor: "#17191f", color: "#faf9f6" }}
                                                         {...register("selectedPackage")}
                                                     >
-                                                        <option value="">Select a package…</option>
+                                                        <option value="" style={{ backgroundColor: "#17191f", color: "#faf9f6" }}>Select a package…</option>
                                                         {PACKAGE_OPTIONS.map((p) => (
-                                                            <option key={p} value={p}>
+                                                            <option key={p} value={p} style={{ backgroundColor: "#17191f", color: "#faf9f6" }}>
                                                                 {p}
                                                             </option>
                                                         ))}
