@@ -245,8 +245,8 @@ export const INDUSTRIES = [
     },
     {
         name: "Artists & Creators",
-        desc: "Galleries and archives that let the work lead.",
-        image: "https://images.pexels.com/photos/35336841/pexels-photo-35336841.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        desc: "Portfolio websites for singers, musicians and creators — showcase your work, music and booking enquiries.",
+        image: "https://images.unsplash.com/photo-1546884786-f1d85d7894d3?auto=format&fit=crop&w=1200&q=85",
     },
     {
         name: "Startups",
