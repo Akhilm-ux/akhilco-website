@@ -275,7 +275,7 @@ export default function Home() {
                                     <div className="overflow-hidden">
                                         <img
                                             src={ind.image}
-                                            alt={ind.name}
+                                            alt={ind.name === "Artists & Creators" ? "Singer-songwriter recording vocals and guitar in a studio" : ind.name}
                                             loading="lazy"
                                             className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                                         />
