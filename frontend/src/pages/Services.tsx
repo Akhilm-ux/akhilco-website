@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal, Tag, btnGhostDark } from "../components/anim";
@@ -6,6 +7,7 @@ import { SERVICES } from "../content/site";
 export default function Services() {
     return (
         <>
+            <SEO title="Website Design & Development Services | Akhil & Co." description="Business, restaurant, cafe, hotel, artist, singer and musician website design, landing pages and custom web development by Akhil & Co." path="/services" keywords="website design services, business website development, restaurant website, cafe website, hotel website, singer portfolio website, musician website, artist website" />
             <section className="page-head bg-ink">
                 <div className="shell">
                     <Reveal>
