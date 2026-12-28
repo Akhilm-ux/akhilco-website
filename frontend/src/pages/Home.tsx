@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
@@ -92,6 +93,7 @@ function HeroVisual() {
 export default function Home() {
     return (
         <>
+            <SEO title="Website Design & Development Studio in India | Akhil & Co." description="Akhil & Co. designs and develops professional websites for businesses, restaurants, hotels, singers, musicians and creators. Explore website packages starting at ₹2,999." path="/" keywords="website design company India, web development studio, business website design, restaurant website design, hotel website design, artist portfolio website, musician website, singer website" />
             {/* HERO */}
             <section className="relative overflow-hidden bg-ink pb-16 pt-28 lg:pb-24 lg:pt-36">
                 <div className="shell grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
