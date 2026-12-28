@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal, Tag, btnPrimary } from "../components/anim";
@@ -22,7 +23,8 @@ const PRINCIPLES = [
 
 export default function About() {
   return (
-    <>
+        <>
+            <SEO title="About Akhil & Co. | Creative Digital Design Studio" description="Meet Akhil & Co., an independent creative digital studio designing and developing websites for businesses and creative professionals in India and worldwide." path="/about" />
       <section className="page-head bg-ink">
         <div className="shell">
           <Reveal>
