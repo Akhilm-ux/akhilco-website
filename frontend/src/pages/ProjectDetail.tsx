@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Reveal, Tag, btnPrimary } from "../components/anim";
@@ -10,6 +11,7 @@ export default function ProjectDetail() {
 
     return (
         <>
+            <SEO title={`${project.title} Website Concept | Akhil & Co.`} description={`${project.blurb} Explore this ${project.category.toLowerCase()} sample concept by Akhil & Co.`} path={`/work/${project.slug}`} keywords={`${project.category}, website design concept, ${project.industry}, Akhil & Co.`} />
             <section className="page-head bg-ink">
                 <div className="shell">
                     <Reveal>
