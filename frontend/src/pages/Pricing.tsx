@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Info } from "lucide-react";
 import { Reveal, Tag, SectionTitle, btnGhostDark, btnPrimary } from "../components/anim";
@@ -6,7 +7,8 @@ import { COMPARISON, PLANS, PRICING_DISCLAIMER, whatsappLink } from "../content/
 
 export default function Pricing() {
   return (
-    <>
+        <>
+            <SEO title="Website Design Packages & Pricing from ₹2,999 | Akhil & Co." description="Compare website design packages from ₹2,999, ₹9,999, ₹19,999 and ₹34,999. Choose a website package from Akhil & Co. or request a custom quote." path="/pricing" keywords="website design price India, website development packages, affordable website design, business website cost, website package ₹2999" />
       <section className="page-head bg-ink">
         <div className="shell">
           <Reveal>
