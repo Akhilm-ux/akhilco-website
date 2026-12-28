@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import LiveProjectCard from "../components/LiveProjectCard";
@@ -53,6 +54,7 @@ function ConceptCard({ project, index }: { project: typeof PROJECTS[number]; ind
 export default function Work() {
     return (
         <>
+            <SEO title="Website Design Portfolio & Projects | Akhil & Co." description="Explore live websites and clearly labelled sample concepts by Akhil & Co. for businesses, restaurants, hotels, artists, musicians and personal brands." path="/work" keywords="website design portfolio, web design projects, restaurant website examples, hotel website examples, artist portfolio design, musician website design" />
             <section className="relative overflow-hidden bg-ink pb-16 pt-28 lg:pb-24 lg:pt-36">
                 <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-signal/10 blur-[110px]" />
                 <div className="shell relative">
