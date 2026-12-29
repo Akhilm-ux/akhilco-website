@@ -107,6 +107,8 @@ const onSubmit = async (values: FormValues) => {
         ) : null;
 
     return (
+        <>
+        <SEO title="Contact Akhil & Co. | Start a Website Project" description="Discuss your website with Akhil & Co. Get a quote for business websites, restaurant and hotel websites, artist portfolios, singer and musician websites, or custom web development." path="/contact" keywords="contact web designer India, website design quote, hire website developer, artist portfolio website quote, musician website design quote, business website enquiry" />
         <section className="page-head bg-ink !pb-20">
             <div className="shell">
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -338,5 +340,6 @@ const onSubmit = async (values: FormValues) => {
                 </div>
             </div>
         </section>
+        </>
     );
 }
