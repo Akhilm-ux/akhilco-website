@@ -24,7 +24,7 @@ const PRINCIPLES = [
 export default function About() {
   return (
         <>
-            <SEO title="About Akhil & Co. | Creative Digital Design Studio" description="Meet Akhil & Co., an independent creative digital studio designing and developing websites for businesses and creative professionals in India and worldwide." path="/about" />
+            <SEO title="About Akhil & Co. | Independent Web Design Studio in India" description="Get to know Akhil & Co., an independent web design and development studio in India creating strategic websites for businesses, artists, singers, musicians and creative professionals worldwide." path="/about" keywords="about Akhil and Co, independent web design studio India, website designer India, creative web development studio, artist website designer, musician website designer" />
       <section className="page-head bg-ink">
         <div className="shell">
           <Reveal>
